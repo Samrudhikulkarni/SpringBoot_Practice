@@ -6,7 +6,7 @@ public class DemoJdbc {
 
         String url="jdbc:postgresql://localhost:5432/college_data";
         String uname="postgres";
-        String pass="root";
+        String pass = System.getenv("DB_PASS");
         String selectquery="select * from student ";
         //String insertquery="insert into student (s_id,s_name,admission_date,dob,phone_no,address) values (3,'John','12-11-2020','21-12-2002','8898070890','Pune,Maharashtra');";
         //String updatequery="update student set s_name='Max' where s_id=3";
