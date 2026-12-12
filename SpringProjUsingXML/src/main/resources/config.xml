@@ -1,0 +1,30 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    <bean id="coder" class="org.springproj.Coder" scope="prototype"> </bean>-->
+    <bean id="coder" class="org.springproj.Coder">
+<!--  <constructor-arg type="int" value="23"/>-->
+<!--  <constructor-arg type="org.springproj.Laptop" ref="lap1"/>-->
+
+<!--      Can use type to differentiate param in constructor or can use index -->
+<!--        <constructor-arg index="0" value="23"/>-->
+<!--        <constructor-arg index="1" ref="lap1"/>-->
+
+<!--        Also can use name instead of index-->
+<!--        <constructor-arg name="age" value="21"/>-->
+<!--        <constructor-arg name="lap" ref="lap1" />-->
+
+       <property name="age" value="23" />       <!--    Setter Injection   -->
+        <property name="comp" ref="lap1" /> <!-- Ref attribute   -->
+<!--        <property name="comp" ref="d1" />  But the eager that is coder bean wants lazy object to be created then the object gets created of desktop even if it is lazy-init-->
+
+    </bean>
+
+    <bean id="lap1" class="org.springproj.Laptop" />  <!-- Created obj and then connected to ref attribute   -->
+    <bean id="d1" class="org.springproj.Desktop" primary="true" />   <!--    It is for primary bean means this class code gets printed until explicitly not call by ref attribute   -->
+<!--    <bean id="d1" class="org.springproj.Desktop" lazy-init="true" />      If we want to create object only when we call it like Desktop obj through getBean  -->
+
+
+</beans>
