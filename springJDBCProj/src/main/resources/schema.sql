@@ -1,0 +1,1 @@
+create table foodItem (fid int primary key,fname varchar(50),ftype varchar(10));
